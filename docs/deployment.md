@@ -102,7 +102,7 @@ The new delivery set adds 4,037,081 bytes across 39 objects, well within the sha
 ## Image delivery
 
 The `cloudark-media` R2 Standard bucket serves `https://media.itsvari.com`. It contains only
-28 pre-generated press WebPs, nine event posters, and the two required TX-02 webfonts.
+28 pre-generated press WebPs, eleven event posters, and the two required TX-02 webfonts.
 Original press photographs remain outside Git and the public bucket. Image variants, originals,
 poster copies, QA screenshots and generated output are ignored by Git. Both applications exclude
 their local `/photos/` directories from Worker static asset uploads.
@@ -115,7 +115,7 @@ and dimensions. Small logos, favicons and other interface assets remain in Git.
 `docs/content/media-delivery.json` records the delivered files' size, MIME type and SHA-256.
 Every CI build runs `pnpm run check:media` to verify the live files, cache headers and font CORS.
 To inspect a local upload plan, run `node scripts/publish-media.mjs`. Add `--publish` to upload
-the 37 image files and verify them. This operator command requires local ignored delivery files
+the 39 image files and verify them. This operator command requires local ignored delivery files
 and Wrangler authentication. Use a new versioned key when an image changes; update its content
 reference and integrity manifest together. Site builds reference R2 without uploading media.
 

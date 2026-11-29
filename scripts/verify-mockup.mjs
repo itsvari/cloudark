@@ -71,12 +71,12 @@ function collectRemoteMedia(body, base) {
 
 async function checkRemoteMedia() {
   const expectedPressVariantCount = 28;
-  const expectedPosterCount = 9;
+  const expectedPosterCount = 11;
   const maximumImageSizeBytes = 2 * 1024 * 1024;
   const pressVariants = [...remoteMediaAssets].filter((source) => new URL(source).pathname.startsWith(`${mediaPathPrefix}press/`));
   const posters = [...remoteMediaAssets].filter((source) => new URL(source).pathname.startsWith(`${mediaPathPrefix}gigs/`));
   assert.equal(pressVariants.length, expectedPressVariantCount, "All selected press photograph sizes must be available through srcset");
-  assert.equal(posters.length, expectedPosterCount, "All nine public gig posters must use R2");
+  assert.equal(posters.length, expectedPosterCount, "All public gig posters must use R2");
   assert.equal(remoteMediaAssets.size, expectedPressVariantCount + expectedPosterCount, "Media must use the approved versioned keys");
   for (const source of remoteMediaAssets) {
     const response = await fetch(source);

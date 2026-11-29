@@ -300,6 +300,22 @@
       "sha256": "eeee67f678ca1fe22444b948b76ee7d57c86720b060d531d1baff330e83980f3"
     },
     {
+      "kind": "image",
+      "sourcePath": "apps/v4ri/public/photos/gigs/red-room-on-air.jpg",
+      "objectKey": "cloudark/v1/gigs/red-room-on-air.jpg",
+      "contentType": "image/jpeg",
+      "sizeBytes": 162101,
+      "sha256": "86ef6682134fc136d3134409972dd17a711a7fac5795c9f102902ccf3f695524"
+    },
+    {
+      "kind": "image",
+      "sourcePath": "apps/v4ri/public/photos/gigs/red-room-on-air-v4ri.jpg",
+      "objectKey": "cloudark/v1/gigs/red-room-on-air-v4ri.jpg",
+      "contentType": "image/jpeg",
+      "sizeBytes": 158347,
+      "sha256": "def3de4ad50c697b2ff8f5e542a707696a374d674d2cca586b45b1e7545479e7"
+    },
+    {
       "kind": "font",
       "originalFilename": "BerkeleyMono-Regular.woff2",
       "objectKey": "fonts/tx-02/v1/tx-02-regular.woff2",

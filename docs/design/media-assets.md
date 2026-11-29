@@ -1,6 +1,6 @@
 # Media assets
 
-The V4RI hero and About portrait use real photographs from the supplied press kit. The gig archive uses ten supplied performances, official event listings and user-provided posters. Four supplied YouTube set recordings link to the matching events. The stock photographs, fictional releases and drafted posts have been removed. Neither site currently publishes blog posts.
+The V4RI hero and About portrait use real photographs from the supplied press kit. The gig archive uses eleven supplied performances, official event listings and user-provided posters. Four supplied YouTube set recordings link to the matching events. The stock photographs, fictional releases and drafted posts have been removed. Neither site currently publishes blog posts.
 
 The personal profile and engineering projects use the supplied CVs, cover letter and verified GitHub repositories. Private projects have high-level descriptions without source links. The attached PDFs are not published.
 
@@ -10,7 +10,7 @@ TX-02 web-use rights are confirmed. Its binaries stay outside this public reposi
 
 Images use `{ src, alt, exif? }` in Markdown frontmatter. Delivery URLs use the `media.itsvari.com` custom domain and the R2 Standard bucket `cloudark-media`. The image prefix is `cloudark/v1/`, with `press/` for generated WebPs and `gigs/` for posters. There is no Cloudflare Images storage or transformation service, and the apps need no R2 binding or credentials.
 
-The delivery set contains 28 WebPs and nine posters, totalling 3,976,897 bytes. R2 Standard includes 10 GB-month of storage, one million Class A operations, and ten million Class B operations each month. These allowances are shared with the account's other R2 usage. Egress is free, and usage beyond the included allowances is billable. See [R2 pricing](https://developers.cloudflare.com/r2/pricing/). Versioned object keys and long cache lifetimes reduce repeat reads through the custom domain.
+The delivery set contains 28 WebPs and eleven posters, totalling 4,297,345 bytes. R2 Standard includes 10 GB-month of storage, one million Class A operations, and ten million Class B operations each month. These allowances are shared with the account's other R2 usage. Egress is free, and usage beyond the included allowances is billable. See [R2 pricing](https://developers.cloudflare.com/r2/pricing/). Versioned object keys and long cache lifetimes reduce repeat reads through the custom domain.
 
 ## Press photographs
 
@@ -34,13 +34,13 @@ The four supplied recordings are Tuff Club Takeover, Blacklight Sessions 02 at E
 
 ## Gig posters and timing
 
-The nine remote posters comprise six Peatix cover images, the matching clean NUS SynQ poster, the supplied Blacklight Sessions 02 poster, and the ABYSS poster from Clubpass. Event and recording frontmatter uses their absolute `https://media.itsvari.com/cloudark/v1/gigs/` URLs. The development gallery reads the same content, so it also uses remote images. The forwarded Telegram screenshot is not published. `docs/content/gig-sources.json` records the public listing, calendar, and organiser announcement sources.
+The eleven remote posters comprise six Peatix cover images, the matching clean NUS SynQ poster, the supplied Blacklight Sessions 02 poster, the ABYSS poster from Clubpass, and two supplied RED ROOM: ON AIR posters. Event and recording frontmatter uses their absolute `https://media.itsvari.com/cloudark/v1/gigs/` URLs. The development gallery reads the same content, so it also uses remote images. The forwarded Telegram screenshot is not published. `docs/content/gig-sources.json` records the public listing, calendar, and organiser announcement sources.
 
 The previous copies in both apps' `public/photos/gigs` directories remain locally until the uploads are verified. Git ignores all app `public/photos` directories, and each app's `.assetsignore` excludes `/photos/` from Worker asset uploads. These local copies are no longer referenced by the site. Generated screenshots under `docs/design/qa` and files under `output/` are also ignored. The small logo, favicon files, and dither SVGs stay in the repository.
 
 Listed programme times are labelled as event times. “Till late” stays open-ended. SKF2026 uses only the supplied name, description and set time, with no venue, media or additional event links. Its minimal page does not render Markdown content, and the schema rejects additional descriptive metadata.
 
-Run `node scripts/verify-mockup.mjs` against the two running sites to check the image URLs. The verifier visits the real routes, confirms the carousel's responsive metadata, and loads all 28 remote WebP variants and nine posters. Both apps permit the HTTPS media origin. Their existing security headers do not set a Content Security Policy that restricts image sources.
+Run `node scripts/verify-mockup.mjs` against the two running sites to check the image URLs. The verifier visits the real routes, confirms the carousel's responsive metadata, and loads all 28 remote WebP variants and eleven posters. Both apps permit the HTTPS media origin. Their existing security headers do not set a Content Security Policy that restricts image sources.
 
 ## Favicons
 
