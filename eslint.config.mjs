@@ -6,6 +6,7 @@ export default tseslint.config(
   {
     ignores: [
       "**/.astro/**",
+      "**/.cloudflare/**",
       "**/.next/**",
       "**/.open-next/**",
       "**/.wrangler/**",

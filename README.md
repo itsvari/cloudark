@@ -9,8 +9,8 @@ Both applications run on Cloudflare Workers and share Git-backed Astro Content C
 
 ## Requirements
 
-- Node.js matching `^22.23.4 || ^24.16.0 || >=26.3.0`
-- pnpm 12.16.1
+- Node.js matching `^22.23.4 || ^24.22.0 || ^26.12.0`
+- pnpm 12.29.0
 
 ## Development
 
@@ -49,7 +49,7 @@ before merge. All four remote build connections are configured, and the GitHub A
 workflow has been removed. Both staging Workers require the owner's Cloudflare account login,
 including static files and version URLs.
 
-Builds pin Node.js 26.13.0 and pnpm 12.16.1. Workers Builds skips automatic dependency installation
+Builds pin Node.js 26.15.0 and pnpm 12.29.0. Workers Builds skips automatic dependency installation
 so the repository controls the installation flags. The reference settings in
 [`docs/workers-builds-settings.json`](docs/workers-builds-settings.json) require dashboard or API
 configuration; Cloudflare does not apply that file automatically.

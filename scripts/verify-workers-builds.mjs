@@ -47,7 +47,7 @@ async function verifyProject(project) {
     assert.equal(variables[name]?.is_secret, false, `${project.workerName}: ${name} must be readable build configuration`);
   }
   if (project.environment === "production") {
-    assert.equal(variables.CLOUDFLARE_ENV, undefined, `${project.workerName}: production must use the default Wrangler environment`);
+    assert.equal(variables.CLOUDFLARE_ENV, undefined, `${project.workerName}: production must not set CLOUDFLARE_ENV`);
   }
   console.log(`${project.workerName}: repository, branch filters, commands and build variables verified`);
 }

@@ -1,5 +1,8 @@
 # Dependency update, 3 November 2026
 
+This is the historical 3 November update. The subsequent dependency update and verification
+are recorded in [dependencies-2026-12-16.md](dependencies-2026-12-16.md).
+
 The six Dependabot pull requests opened in September referred to the removed npm
 `package-lock.json`. Four packages in those requests are absent from the current pnpm
 dependency graph: `qs`, `browserslist`, `baseline-browser-mapping` and `js-yaml`.

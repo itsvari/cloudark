@@ -6,8 +6,8 @@
   "pathIncludes": ["*"],
   "pathExcludes": [],
   "buildVariables": {
-    "NODE_VERSION": "26.13.0",
-    "PNPM_VERSION": "12.16.1",
+    "NODE_VERSION": "26.15.0",
+    "PNPM_VERSION": "12.29.0",
     "TX02_FONT_BASE_URL": "https://media.itsvari.com/fonts/tx-02/v1/",
     "SKIP_DEPENDENCY_INSTALL": "true"
   },

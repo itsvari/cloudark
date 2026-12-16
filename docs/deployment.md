@@ -6,9 +6,11 @@ Workers for review before merge. GitHub hosts the repository, and the GitHub Act
 workflow has been removed.
 
 All four remote build connections are configured and verified against the reference settings.
-The initial working tree passed deployed staging smoke checks before Access was enabled.
-Both staging Workers now require the owner's Cloudflare account login. The first Git-triggered
-Cloudark build still requires these repository changes to be committed and pushed.
+When the Node.js or pnpm pins in `docs/workers-builds-settings.json` change, update all four
+connections before the next push. The initial working tree passed deployed staging smoke checks
+before Access was enabled. Both staging Workers now require the owner's Cloudflare account
+login. The first Git-triggered Cloudark build still requires these repository changes to be
+committed and pushed.
 
 Both applications use asset-first delivery with Worker fallback. Each app's `_headers` file
 applies the security policy to static responses. Middleware applies the same policy to Worker
@@ -17,7 +19,7 @@ responses.
 ## Workers and branch selection
 
 Connect the repository separately to each Worker. Each root directory contains the app's
-Wrangler file, as described in Cloudflare's [monorepo setup](https://developers.cloudflare.com/workers/ci-cd/builds/advanced-setups/#monorepos).
+`cloudflare.config.ts`, as described in Cloudflare's [monorepo setup](https://developers.cloudflare.com/workers/ci-cd/builds/advanced-setups/#monorepos).
 
 | Environment | Worker | Root directory | Branches | Deploy command |
 | --- | --- | --- | --- | --- |
@@ -28,16 +30,16 @@ Wrangler file, as described in Cloudflare's [monorepo setup](https://developers.
 
 The personal production Worker keeps its existing name and `itsvari.com` attachment. The new
 `v4ri-music` production Worker is reserved without code or routes; its first `main` deployment
-will attach `v4ri.xyz` using the checked-in Wrangler configuration. The production configs set
-`workers_dev` to `false`. Staging uses the app's `staging` Wrangler environment, enables
-`workers.dev`, and has no production custom-domain routes. The old non-production version-upload
-trigger on `itsvari-com-website` has been removed.
+will attach `v4ri.xyz` using the checked-in `cloudflare.config.ts`. The production configuration
+sets `workersDev` to `false`. Staging uses the app's `staging` mode, enables `workers.dev`, and
+has no production custom-domain routes. The old non-production version-upload trigger on
+`itsvari-com-website` has been removed.
 
 Each site has one shared staging Worker. Non-`main` branches replace the deployment on that
 Worker, so check the deployed commit before accepting a staging review.
 
 Use `pnpm run deploy` explicitly. `pnpm deploy` is pnpm's built-in workspace packaging command
-and does not invoke the app's Wrangler script.
+and does not invoke the app's Cloudflare deploy script.
 
 ## Build settings and validation
 
@@ -49,21 +51,23 @@ All four connections use these settings:
 | Build caching | Enabled |
 | Included watch paths | `*` |
 | Excluded watch paths | None |
-| `NODE_VERSION` | `26.13.0` |
-| `PNPM_VERSION` | `12.16.1` |
+| `NODE_VERSION` | `26.15.0` |
+| `PNPM_VERSION` | `12.29.0` |
 | `TX02_FONT_BASE_URL` | `https://media.itsvari.com/fonts/tx-02/v1/` |
 | `SKIP_DEPENDENCY_INSTALL` | `true` |
 
 Set `CLOUDFLARE_ENV=staging` on both staging connections. Leave that variable unset on the
-production connections. Keep `packageManager: "pnpm@12.16.1"` consistent in the repository
+production connections. Keep `packageManager: "pnpm@12.29.0"` consistent in the repository
 and both app manifests. Cloudflare's [build image settings](https://developers.cloudflare.com/workers/ci-cd/builds/build-image/)
 control tool selection and automatic dependency installation.
 
 The app command delegates to the repository's `build:cloudflare` script. The script installs
 development dependencies with `--frozen-lockfile --strict-peer-dependencies --prod=false`,
 then runs full and production dependency audits, media integrity checks, lint, type checks, tests, both application
-builds, and both Wrangler deployment dry-runs. The deploy command runs only after validation
-succeeds. Each Worker connection runs the complete validation pipeline.
+builds, and both Cloudflare deployment dry-runs. The deploy command runs only after validation
+succeeds. Each Worker connection runs the complete validation pipeline. The deploy scripts use
+`cf deploy --prebuilt` so Workers Builds uploads the Build Output created by Astro without
+building a second time.
 
 [`workers-builds-settings.json`](workers-builds-settings.json) records the intended settings.
 It is a reference file, not a native Cloudflare configuration file. Apply the settings through
@@ -71,8 +75,9 @@ the dashboard or the [Workers Builds API](https://developers.cloudflare.com/work
 The API needs a user-scoped token with `Workers Builds Configuration: Edit` permission, an
 authorised Cloudflare GitHub App installation, and a build token for deployment.
 
-The installed `cf` CLI manages the build connections using its existing OAuth login. Wrangler
-continues to deploy the configuration generated by Astro. To check the saved account settings:
+The installed `cf` CLI manages the build connections using its existing OAuth login, and the
+project-local `cf` dependency deploys the configuration generated by Astro. To check the saved
+account settings:
 
 ```sh
 pnpm run check:cloudflare-builds
@@ -192,8 +197,8 @@ pnpm smoke:deployed
 ```
 
 If a production check fails and the Worker has a previous production version, restore that
-version in the Cloudflare dashboard or with Wrangler's rollback command. The custom domain
-stays attached to the Worker, so version rollback does not require DNS changes.
+version in the Cloudflare dashboard. The custom domain stays attached to the Worker, so version
+rollback does not require DNS changes.
 
 The first `v4ri-music` release has no earlier production version to restore. Recovery for that
 initial release requires a corrected deployment from the reviewed source. Keep its staging

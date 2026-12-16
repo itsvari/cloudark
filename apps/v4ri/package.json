@@ -3,25 +3,25 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "packageManager": "pnpm@12.16.1",
+  "packageManager": "pnpm@12.29.0",
   "scripts": {
-    "build": "astro build",
+    "build": "astro build --mode ${CLOUDFLARE_ENV:-production}",
     "build:cloudflare": "pnpm --dir ../.. run build:cloudflare",
-    "cf-typegen": "wrangler types",
+    "cf-typegen": "cf workers types",
     "check": "astro check",
-    "deploy": "wrangler deploy",
+    "deploy": "cf deploy --prebuilt",
     "dev": "astro dev",
     "preview": "astro build && astro preview",
-    "upload": "wrangler versions upload",
-    "build:staging": "CLOUDFLARE_ENV=staging astro build",
-    "deploy:staging": "wrangler deploy --env staging"
+    "upload": "cf workers versions create --prebuilt",
+    "build:staging": "CLOUDFLARE_ENV=staging astro build --mode staging",
+    "deploy:staging": "cf deploy --prebuilt --mode staging"
   },
   "dependencies": {
-    "@astrojs/cloudflare": "^14.4.4",
-    "@astrojs/markdown-satteri": "^0.4.7",
-    "@astrojs/rss": "^4.0.19",
+    "@astrojs/cloudflare": "^15.0.0",
+    "@astrojs/markdown-satteri": "^0.5.0",
+    "@astrojs/rss": "^4.0.20",
     "@itsvari/content": "workspace:*",
     "@itsvari/ui": "workspace:*",
-    "astro": "^7.4.7"
+    "astro": "^7.5.2"
   }
 }
