@@ -19,7 +19,7 @@ const eventTime = (data: typeof events[number]["data"]): string => `${formatTime
 const staticTime = new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit", second: "2-digit", timeZone: "Asia/Singapore" }).format(now);
 ---
 
-<SiteLayout description="V4RI, Singapore-based producer and DJ. Dark techno, EBM, industrial and recorded live sets." title="V4RI" home>
+<SiteLayout description="V4RI, Singapore-based DJ. Midtempo bass, electro-industrial, hard techno, metal-laced drum & bass, and recorded live sets." title="V4RI" home>
   {firstImage && <link slot="head" rel="preload" as="image" href={firstImage.src} imagesrcset={firstImage.srcset} imagesizes="100vw" fetchpriority="high" />}
   <div slot="background" class="carousel" aria-hidden="true" data-carousel>
     {images.map((image, index) => <img class:list={["carousel-photo", "dither-resolve", { "is-current": index === 0 }]} data-photo-caption={image.exif ?? "singapore · after dark"} src={image.src} srcset={image.srcset} sizes="100vw" alt="" width={image.width} height={image.height} loading={index === 0 ? "eager" : "lazy"} fetchpriority={index === 0 ? "high" : "low"} decoding="async" />)}
@@ -28,7 +28,7 @@ const staticTime = new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "
   <aside class="v-rail lbl dim" aria-hidden="true"><span>SGT <span data-local-time>{staticTime}</span></span><span>01.3521°N 103.8198°E</span><span>◼ REC — {now.getFullYear()}</span></aside>
   <section class="v-hero" aria-label="V4RI">
     <h1>V4RI</h1>
-    <p class="tagline">dark techno, EBM &amp; industrial.</p>
+    <p class="tagline">midtempo bass, electro-industrial &amp; hard techno.</p>
     {liveEvent ? <a class="tag live-line" href={`/gigs/${liveEvent.id}`}>[ <i aria-hidden="true"></i> live now — {liveEvent.data.title}{liveEvent.data.venue && ` — ${liveEvent.data.venue.name}, ${liveEvent.data.venue.city}`}{liveEvent.data.endsAt && ` — until ${formatTime(liveEvent.data.endsAt)}`} ]</a> : <a class="tag dim" href="/gigs">[ gig archive → ]</a>}
     <nav class="hero-links tag" aria-label="Connect with V4RI"><a href="/releases">[ recordings → ]</a><a href="/about">[ about → ]</a><a href="/socials">[ socials → ]</a><a href="/contact">[ contact → ]</a></nav>
   </section>

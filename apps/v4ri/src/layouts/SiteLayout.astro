@@ -5,6 +5,7 @@ import "@itsvari/ui/styles/dither.css";
 import "@itsvari/ui/styles/motion.css";
 import "../styles/global.css";
 import { siteOrigins } from "@itsvari/content";
+import { pressKitUrl } from "../press-media";
 import RegistrationMarks from "@itsvari/ui/RegistrationMarks.astro";
 import FontFaces from "@itsvari/ui/FontFaces.astro";
 import CalibrationSwatches from "@itsvari/ui/CalibrationSwatches.astro";
@@ -21,9 +22,9 @@ interface Props {
 const { canonical: canonicalProp, description, title, home = false } = Astro.props;
 const pageTitle = title === "V4RI" ? title : `${title} · V4RI`;
 const canonical = canonicalProp ?? new URL(Astro.url.pathname, Astro.site ?? siteOrigins.v4ri).toString();
-const navigation = [{ href: "/gigs", label: "gigs" }, { href: "/releases", label: "recordings" }, { href: "/posts", label: "posts" }, { href: "/about", label: "about" }, { href: "/socials", label: "socials" }, { href: "/contact", label: "contact" }];
+const navigation = [{ href: "/gigs", label: "gigs" }, { href: "/releases", label: "recordings" }, { href: "/about", label: "about" }, { href: "/socials", label: "socials" }, { href: "/contact", label: "contact" }];
 const isCurrent = (href: string): boolean => Astro.url.pathname.startsWith(href);
-const drawerLinks = [...navigation.map((link) => ({ ...link, current: isCurrent(link.href) })), { href: siteOrigins.itsvari, label: "itsvari.com", external: true }];
+const drawerLinks = [...navigation.map((link) => ({ ...link, current: isCurrent(link.href) })), { href: pressKitUrl, label: "press kit", external: true }, { href: siteOrigins.itsvari, label: "itsvari.com", external: true }];
 // faces that set line breaks above the fold are fetched before first paint, so a late swap cannot reflow the page in view.
 // labels and italic asides are on every page; the home page adds its wordmark, every other page an upright heading.
 const earlyFonts = ["departure-mono-regular", "redaction-35-italic", home ? "redaction-50-italic" : "redaction-regular"];
@@ -68,9 +69,10 @@ const earlyFonts = ["departure-mono-regular", "redaction-35-italic", home ? "red
           <svg viewBox="0 0 1900 1900" aria-hidden="true"><path fill="currentColor" d="M1733.64,1700l-711.76-720.01h711.76L950,157.52,166.51,980h711.52L166.51,1700h84.87l668.63-677.59v618.75h59.99v-618.74s669.03,677.16,669.03,677.16l84.62.42ZM920,920l-613.18-.59L920,275.07v644.93ZM980,275.07l613.8,644.92h-613.8V275.07Z" /><polygon fill="#DC2626" points="166.51 199.95 233.84 199.95 950 1565.91 1666.45 199.95 1733.62 199.95 950 1700 166.51 199.95" /></svg>
           <span>V4RI</span>
         </a>
-        <span class="v-sub tag dim">[ dj / producer — singapore ]</span>
+        <span class="v-sub tag dim">[ dj · singapore ]</span>
         <nav class="v-nav tag" aria-label="Primary navigation">
           {navigation.map(({ href, label }) => <a class:list={[{ on: isCurrent(href) }]} href={href} aria-current={isCurrent(href) ? "page" : undefined}>[ {label} ]</a>)}
+          <a href={pressKitUrl}>[ press kit <span class="red">↗</span> ]</a>
           <a class="dim" href="https://itsvari.com">itsvari.com <span class="red">↗</span></a>
         </nav>
         <NavigationDrawer id="v4ri-navigation" brand="V4RI" links={drawerLinks} collapseAtPx={1024} />
